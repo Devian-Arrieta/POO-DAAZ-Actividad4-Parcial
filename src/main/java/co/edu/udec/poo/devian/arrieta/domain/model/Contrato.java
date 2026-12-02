@@ -53,12 +53,12 @@ public class Contrato {
         return porcentajeJornadaLaboral;
     }
 
-    public void setPorcentajeJornadaLaboral(double porcentajeJornadaLaboral) {
+    public boolean setPorcentajeJornadaLaboral(double porcentajeJornadaLaboral) {
         if (porcentajeJornadaLaboral < 0 || porcentajeJornadaLaboral > 100) {
-            System.out.println("La jornada debe estar entre 0 y 100.");
-        } else {
-            this.porcentajeJornadaLaboral = porcentajeJornadaLaboral;
+            return false;
         }
+        this.porcentajeJornadaLaboral = porcentajeJornadaLaboral;
+        return true;
     }
 
     public boolean getEnPeriodoPrueba() {

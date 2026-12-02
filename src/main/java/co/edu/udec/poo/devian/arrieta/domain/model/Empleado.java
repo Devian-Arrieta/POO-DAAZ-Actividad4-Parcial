@@ -121,13 +121,26 @@ public class Empleado {
             return 0;
         }
 
-        int anios = fecha.getYear() - primeraAlta.getYear();
 
-        if (fecha.getDayOfYear() < primeraAlta.getDayOfYear()) {
-            anios--;
+        int meses = 0;
+        int i = 0;
+        LocalDate dia = primeraAlta;
+
+        while (!dia.isAfter(fecha)) {
+            boolean trabajando = false;
+
+            for (Contrato contrato : contratos) {
+                if (contrato.estaVigente(dia)) {
+                    trabajando = true;
+                }
+            }
+            if (trabajando) {
+                meses++;
+            }
+            i++;
+            dia = primeraAlta.plusMonths(i);
         }
-
-        return Math.max(0, anios);
+        return meses / 12;
     }
 
     public Contrato obtenerContratoActual(LocalDate fecha) {

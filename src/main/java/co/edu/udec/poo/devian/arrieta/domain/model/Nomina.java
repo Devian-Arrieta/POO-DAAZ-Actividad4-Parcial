@@ -14,10 +14,16 @@ public class Nomina {
     private List<DetalleDeduccion> deducciones;
 
 
+    private static final String BORRADOR = "Borrador";
+    private static final String PENDIENTE = "Pendiente de aprobación";
+    private static final String APROBADA = "Aprobada";
+    private static final String EMITIDA = "Emitida";
+
+
     public Nomina(int mesNomina, int anioNomina) {
         this.mesNomina = mesNomina;
         this.anioNomina = anioNomina;
-        this.estado = "Borrador";
+        this.estado = BORRADOR;
         this.liquidoAPagar = 0;
         this.percepciones = new ArrayList<PercepcionSalarial>();
         this.deducciones = new ArrayList<DetalleDeduccion>();
@@ -102,24 +108,24 @@ public class Nomina {
 
         totalDeducciones = calcularTotalDeducciones();
         liquidoAPagar = totalPercepciones - totalDeducciones;
-        estado = "Pendiente de aprobación";
+        estado = PENDIENTE;
     }
 
-    public void aprobar() {
-        if (estado.equals("Pendiente de aprobación")) {
-            estado = "Aprobada";
-        } else {
-            System.out.println("Primero se debe generar la nómina.");
+    public boolean aprobar() {
+        if (estado.equals(PENDIENTE)) {
+            estado = APROBADA;
+            return true;
         }
+        return false;
     }
 
-    public void emitir(LocalDate fecha) {
-        if (estado.equals("Aprobada")) {
+    public boolean emitir(LocalDate fecha) {
+        if (estado.equals(APROBADA)) {
             fechaEmision = fecha;
-            estado = "Emitida";
-        } else {
-            System.out.println("La nómina debe estar aprobada para emitirse.");
+            estado = EMITIDA;
+            return true;
         }
+        return false;
     }
 
 }

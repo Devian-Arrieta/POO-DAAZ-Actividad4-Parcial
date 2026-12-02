@@ -28,16 +28,8 @@ public class HistorialSalarial {
         return salarioNuevo;
     }
 
-    public void setSalarioNuevo(double salarioNuevo) {
-        this.salarioNuevo = salarioNuevo;
-    }
-
     public String getMotivoCambioSalarial() {
         return motivoCambioSalarial;
-    }
-
-    public void setMotivoCambioSalarial(String motivoCambioSalarial) {
-        this.motivoCambioSalarial = motivoCambioSalarial;
     }
 
     public boolean esAumento() {
