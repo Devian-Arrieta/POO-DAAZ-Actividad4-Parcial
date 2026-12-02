@@ -53,10 +53,6 @@ public class Nomina {
         return estado;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
     public double getLiquidoAPagar() {
         return liquidoAPagar;
     }

@@ -6,7 +6,7 @@ public class EventoLaboral {
 
     /*
     tipo: "ADELANTO", "PRESTAMO", "SEGURO", "BENEFICIO", "CAPACITACION",
-           "PROYECTO", "INVESTIGACION", "SOLICITUD_JORNADA"
+           "PROYECTO", "INVESTIGACION", "SOLICITUD_JORNADA" "PENALIZACION"
      */
     private String tipo;
     private LocalDate fecha;
