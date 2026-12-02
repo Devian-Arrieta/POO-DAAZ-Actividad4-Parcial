@@ -12,6 +12,7 @@ public class Empleado {
     private List<Contrato> contratos;
     private List<OcupacionCargo> ocupaciones;
     private List<HistorialSalarial> historial;
+    private List<Nomina> nominas;
 
     public Empleado(String numeroId, String nombre, String apellidos, String telefono,
                     String direccion, String numeroCuenta, LocalDate fechaNacimiento) {
@@ -25,6 +26,7 @@ public class Empleado {
         this.contratos = new ArrayList<Contrato>();
         this.ocupaciones = new ArrayList<OcupacionCargo>();
         this.historial = new ArrayList<HistorialSalarial>();
+        this.nominas = new ArrayList<Nomina>();
     }
 
     public String getNumeroId() {
@@ -71,6 +73,10 @@ public class Empleado {
         return contratos;
     }
 
+    public List<Nomina> getNominas() {
+        return nominas;
+    }
+
     public List<OcupacionCargo> getOcupaciones() {
         return ocupaciones;
     }
@@ -79,6 +85,9 @@ public class Empleado {
         return historial;
     }
 
+    public void agregarNomina(Nomina nomina) {
+        nominas.add(nomina);
+    }
 
     public void agregarContrato(Contrato contrato) {
         contratos.add(contrato);
@@ -91,4 +100,73 @@ public class Empleado {
     public void agregarHistorial(HistorialSalarial registro) {
         historial.add(registro);
     }
+
+    public int calcularAntiguedadEmpleado() {
+        return calcularAntiguedadEn(LocalDate.now());
+    }
+
+    public int calcularAntiguedadEn(LocalDate fecha) {
+        LocalDate primeraAlta = null;
+
+        for (Contrato contrato : contratos) {
+            LocalDate alta = contrato.getFechaAlta();
+            if (alta != null && !alta.isAfter(fecha)) {
+                if (primeraAlta == null || alta.isBefore(primeraAlta)) {
+                    primeraAlta = alta;
+                }
+            }
+        }
+
+        if (primeraAlta == null) {
+            return 0;
+        }
+
+        int anios = fecha.getYear() - primeraAlta.getYear();
+
+        if (fecha.getDayOfYear() < primeraAlta.getDayOfYear()) {
+            anios--;
+        }
+
+        return Math.max(0, anios);
+    }
+
+    public Contrato obtenerContratoActual(LocalDate fecha) {
+        for (Contrato contrato : contratos) {
+            if (contrato.estaVigente(fecha)) {
+                return contrato;
+            }
+        }
+        return null;
+    }
+
+    public double calcularSueldoBaseActual(LocalDate fecha) {
+        double total;
+        double parcial;
+        total = 0;
+
+        for (Contrato contrato : contratos) {
+            if (contrato.estaVigente(fecha)) {
+                parcial = contrato.getCategoria().getSueldoBase() * contrato.getPorcentajeJornadaLaboral() / 100;
+                total = total + parcial;
+            }
+        }
+        return total;
+    }
+
+    public int calcularNumTrienios(LocalDate fecha) {
+        Contrato actual;
+        int trienios;
+
+        actual = obtenerContratoActual(fecha);
+        if (actual == null) {
+            return 0;
+        }
+
+        trienios = calcularAntiguedadEn(fecha) / 3;
+        if (trienios > actual.getCategoria().getMaximoTrienios()) {
+            trienios = actual.getCategoria().getMaximoTrienios();
+        }
+        return trienios;
+    }
+
 }
