@@ -13,6 +13,7 @@ public class Empleado {
     private List<OcupacionCargo> ocupaciones;
     private List<HistorialSalarial> historial;
     private List<Nomina> nominas;
+    private List<EventoLaboral> eventos;
 
     public Empleado(String numeroId, String nombre, String apellidos, String telefono,
                     String direccion, String numeroCuenta, LocalDate fechaNacimiento) {
@@ -27,6 +28,7 @@ public class Empleado {
         this.ocupaciones = new ArrayList<OcupacionCargo>();
         this.historial = new ArrayList<HistorialSalarial>();
         this.nominas = new ArrayList<Nomina>();
+        this.eventos = new ArrayList<EventoLaboral>();
     }
 
     public String getNumeroId() {
@@ -83,6 +85,14 @@ public class Empleado {
 
     public List<HistorialSalarial> getHistorial() {
         return historial;
+    }
+
+    public List<EventoLaboral> getEventos() {
+        return eventos;
+    }
+
+    public void agregarEvento(EventoLaboral evento) {
+        eventos.add(evento);
     }
 
     public void agregarNomina(Nomina nomina) {
@@ -182,4 +192,12 @@ public class Empleado {
         return trienios;
     }
 
+    public boolean tieneEventoDeTipo(String tipo) {
+        for (EventoLaboral e : eventos) {
+            if (e.getTipo().equals(tipo)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
