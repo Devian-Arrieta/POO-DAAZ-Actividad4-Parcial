@@ -145,7 +145,8 @@ public class Main {
         return String.format("  %-36s %16s", texto, dinero(valor));
     }
 
-    // 1. VER EMPLEADOS
+
+    // 1. VER EMPLEADOS -------------------------------------------------------------------------
     void verEmpleados(){
         Empleado e = elegirEmpleado();
 
@@ -231,7 +232,7 @@ public class Main {
         System.out.println(texto);
     }
 
-    // 2. GENERAR NOMINA
+    // 2. GENERAR NOMINA ----------------------------------------------------------------------------
     void generarNomina(){
         Empleado e = elegirEmpleado();
 
@@ -385,7 +386,7 @@ public class Main {
         System.out.println(texto);
     }
 
-    // 3. VER NOMINAS EMITIDAS
+    // 3. VER NOMINAS EMITIDAS -------------------------------------------------------------------------
     void verNominas(){
         Empleado e = elegirEmpleado();
         if (e == null) {
@@ -409,7 +410,7 @@ public class Main {
         }
     }
 
-    // 4. REGISTRAR EVENTO LABORAL
+    // 4. REGISTRAR EVENTO LABORAL -------------------------------------------------------------------------
     void registrarEvento(){
         Empleado e = elegirEmpleado();
         if (e == null) {
@@ -435,7 +436,7 @@ public class Main {
         System.out.println("\nEvento registrado: " + tipo + " | " + ev.getFecha() + " | " + ev.getEstado());
     }
 
-    // 5. CONSULTAS
+    // 5. CONSULTAS -------------------------------------------------------------------------------------------
     void menuConsultas(){
         int pos = elegirDeLista("CONSULTAS:", NOMBRES_CONSULTAS, "Volver");
         while (pos != -1) {
